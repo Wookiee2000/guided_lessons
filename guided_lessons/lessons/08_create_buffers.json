@@ -1,0 +1,119 @@
+{
+  "format_version": 1,
+  "id": "create_buffers",
+  "title": "Create buffers",
+  "summary": "A buffer is a zone of a set distance around features. Use the Buffer tool to draw zones around places, then around the towns only, and see which places are near a town.",
+  "objective": "use the Buffer tool from the Processing Toolbox, choose a distance in metres, and buffer only the selected features.",
+  "estimated_minutes": 10,
+  "order": 80,
+  "badge": {
+    "id": "zone_maker",
+    "title": "Zone Maker",
+    "description": "Finished “Create buffers”: zones of a set distance around features."
+  },
+  "practice_data": [
+    "practice_places.gpkg"
+  ],
+  "setup": [
+    {
+      "action": "new_project"
+    },
+    {
+      "action": "copy_practice_data"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "districts",
+      "display_name": "Districts"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "places",
+      "display_name": "Places",
+      "label_field": "name"
+    },
+    {
+      "action": "zoom_to_full_extent"
+    }
+  ],
+  "steps": [
+    {
+      "id": "find_the_buffer_tool",
+      "title": "Find the Buffer tool",
+      "instruction": "A **buffer** is the area within a certain distance of a feature: for example, everywhere within 1 km of a school. QGIS creates buffers with the **Buffer** tool.\n\n1. Choose **Processing ▸ Toolbox** to open the **Processing Toolbox** panel.\n2. In the search box at the top of the panel, type `buffer`.\n3. Find **Buffer** under **Vector geometry**.\n\nYou will run it in the next step. Click **Done** to continue.",
+      "hint": "The same tool is in the menus: **Vector ▸ Geoprocessing Tools ▸ Buffer…**. The keyboard shortcut for the Processing Toolbox is **Ctrl+Alt+T**.",
+      "check": {
+        "type": "manual",
+        "params": {
+          "button_label": "Done"
+        }
+      }
+    },
+    {
+      "id": "buffer_every_place",
+      "title": "Buffer every place by 1 km",
+      "instruction": "Double-click **Buffer** in the Processing Toolbox. In the window that opens:\n\n1. Set **Input layer** to **Places**.\n2. Set **Distance** to `1000` and check that the unit next to it says **meters**.\n3. Leave the other settings as they are. **Buffered** says *[Create temporary layer]*.\n4. Click **Run**, then **Close**.\n\nA new layer called **Buffered** appears, with a circle around every place.",
+      "hint": "QGIS spells the unit “meters”. If the distance unit is **kilometers**, type `1` instead of `1000`. If **Selected features only** is ticked, untick it so that every place is buffered.",
+      "check": {
+        "type": "buffer_layer",
+        "params": {
+          "source": "practice_places.gpkg",
+          "layer_name": "places",
+          "distance": 1000
+        }
+      }
+    },
+    {
+      "id": "select_the_towns",
+      "title": "Select the towns",
+      "instruction": "Next you will buffer only the **towns**. First, select them:\n\n1. Click **Places** in the Layers panel.\n2. Choose **Edit ▸ Select ▸ Select Features by Expression…**.\n3. Type `\"type\" = 'town'`.\n4. Click **Select Features**, then **Close**.\n\nThe two towns turn yellow.",
+      "hint": "Field names go in double quotes and text values in single quotes. You could also hold **Ctrl** and click each town with the **Select Features** tool: the two towns are flashing on the map now.",
+      "highlight": {
+        "source": "practice_places.gpkg",
+        "layer_name": "places",
+        "field": "type",
+        "value": "town"
+      },
+      "check": {
+        "type": "feature_selected",
+        "params": {
+          "source": "practice_places.gpkg",
+          "layer_name": "places",
+          "field": "type",
+          "value": "town",
+          "select_all_matching": true
+        }
+      }
+    },
+    {
+      "id": "buffer_the_towns",
+      "title": "Buffer the towns by 5 km",
+      "instruction": "Run the **Buffer** tool again:\n\n1. Set **Input layer** to **Places** and tick **Selected features only**.\n2. Set **Distance** to `5000` **meters** (5 km).\n3. Click **Run**, then **Close**.\n\nA second **Buffered** layer appears, with a large circle around each town.",
+      "hint": "If the new layer has circles around every place, **Selected features only** was not ticked: remove that layer (right-click it, **Remove Layer…**) and run the tool again. Ticking **Dissolve result** is fine: it merges overlapping circles into one shape.",
+      "check": {
+        "type": "buffer_layer",
+        "params": {
+          "source": "practice_places.gpkg",
+          "layer_name": "places",
+          "distance": 5000,
+          "field": "type",
+          "value": "town"
+        }
+      }
+    },
+    {
+      "id": "what_is_near_a_town",
+      "title": "Which places are near a town?",
+      "instruction": "Look at the map. The places inside a town's 5 km buffer are within 5 km of that town. You should find **Ashwyn Market Hall**, **Wychley Green** and **Oakhollow** inside the buffer around **Brackenford**, and no other place near **Halberwick**.\n\nThe **Buffered** layers are **temporary**: the icon next to their names shows this, and they are lost when QGIS closes. To keep one, right-click it and choose **Make Permanent…**.\n\nClick **Done** to finish.",
+      "hint": "If a buffer hides the places underneath, drag the **Places** layer to the top of the Layers panel, or untick the 1 km **Buffered** layer to hide it.",
+      "check": {
+        "type": "manual",
+        "params": {
+          "button_label": "Done"
+        }
+      }
+    }
+  ]
+}

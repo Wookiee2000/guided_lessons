@@ -1,0 +1,138 @@
+{
+  "_comment": "EXAMPLE LESSON TEMPLATE (format version 1). Copy this file into guided_lessons/lessons/, rename it (e.g. 40_my_lesson.json) and edit it. Any key starting with _comment is ignored, so you can delete these notes or keep them. Full reference: docs/LESSON_FORMAT.md.",
+
+  "format_version": 1,
+  "_comment_id": "Unique id: lower-case letters, digits and underscores. Progress is saved under this id, so do not change it after release.",
+  "id": "example_lesson",
+  "title": "Example lesson",
+  "summary": "One or two sentences shown in the lesson list. Say what the learner will do.",
+  "objective": "finish the sentence 'You will learn to ...'.",
+  "estimated_minutes": 5,
+  "_comment_order": "Lessons are listed by 'order' (smallest first). The shipped lessons use 10, 20, 30... so new lessons can slot in between.",
+  "order": 900,
+  "author": "Your name",
+
+  "_comment_game": "Optional game elements. completion_xp: XP for finishing the lesson the first time (default 20). badge: awarded the first time the lesson is finished; its id must be unique across all lessons and must not change after release.",
+  "completion_xp": 20,
+  "badge": {"id": "example_badge", "title": "Example Explorer", "description": "Finished the example lesson."},
+
+  "_comment_practice_data": "Plain file names from the plugin's data/ folder. They are copied to a fresh working folder when the lesson starts.",
+  "practice_data": ["practice_places.gpkg"],
+
+  "_comment_setup": "Run in order when the lesson starts or restarts. Allowed actions: new_project (must be first; the learner is asked), copy_practice_data, load_layer, zoom_to_full_extent.",
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "places", "display_name": "Places", "label_field": "name"},
+    {"action": "zoom_to_full_extent"}
+  ],
+
+  "steps": [
+    {
+      "_comment": "A step checked automatically from the map view. Instructions support **bold**, *italic*, `code`, '- ' bullet lists, '1. ' numbered lists and blank lines between paragraphs. No HTML.",
+      "id": "zoom_to_abbey",
+      "title": "Zoom to Stonemere Abbey",
+      "instruction": "Pan and zoom until **Stonemere Abbey** is in view at **1:25,000** or closer.",
+      "hint": "Roll the mouse wheel over the map to zoom.",
+      "check": {
+        "type": "map_view",
+        "params": {"point": [423400, 291750], "crs": "EPSG:27700", "max_scale_denominator": 25000}
+      }
+    },
+    {
+      "_comment": "A step checked by looking at the layers in the project. 'source' must be listed in practice_data.",
+      "id": "add_districts",
+      "title": "Add the Districts layer",
+      "instruction": "Add the **districts** layer from the practice data folder:\n\n`{working_folder}`",
+      "check": {
+        "type": "layer_present",
+        "params": {"source": "practice_places.gpkg", "layer_name": "districts", "geometry_type": "polygon"}
+      }
+    },
+    {
+      "_comment": "A step checked by looking at the current selection.",
+      "id": "select_halberwick",
+      "title": "Select Halberwick",
+      "instruction": "Select the town of **Halberwick** on the Places layer.",
+      "hint": "Use the **Select Features** tool and click the Halberwick point. The plugin flashes it on the map to show you where it is.",
+      "_comment_game": "Optional: 'xp' for this step (default 10 for automatic checks, 5 for manual ones; halved if the hint is used). 'highlight' flashes matching features when the hint is revealed.",
+      "xp": 10,
+      "highlight": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Halberwick"},
+      "check": {
+        "type": "feature_selected",
+        "params": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Halberwick", "exactly_one": true}
+      }
+    },
+    {
+      "_comment": "A step checked by looking at the layer's symbology. 'style_changed' compares with how the layer looked when the step started.",
+      "id": "categorise_places",
+      "title": "Colour the places by type",
+      "instruction": "In the **Layer Styling** panel, change **Places** to **Categorized**, choose the field **type** and click **Classify**.",
+      "check": {
+        "type": "layer_style",
+        "params": {"source": "practice_places.gpkg", "layer_name": "places", "renderer": "categorized", "field": "type", "min_classes": 2}
+      }
+    },
+    {
+      "_comment": "A step checked by looking at the project file. Useful at the end of a lesson.",
+      "id": "save_project",
+      "title": "Save your project",
+      "instruction": "Save the project as a **.qgz** file with **Project \u25b8 Save As\u2026**.",
+      "check": {
+        "type": "project_saved",
+        "params": {"format": "qgz", "saved_during_step": true}
+      }
+    },
+    {
+      "_comment": "A step checked by looking at the project's coordinate reference system.",
+      "id": "switch_crs",
+      "title": "Switch the project to WGS 84",
+      "instruction": "Click the CRS button at the bottom right of the window and choose **WGS 84 (EPSG:4326)**.",
+      "check": {"type": "project_crs", "params": {"crs": "EPSG:4326"}}
+    },
+    {
+      "_comment": "A step checked by looking at the geometry of any new polygon layer. 'field' and 'value' limit which features must be buffered.",
+      "id": "buffer_towns",
+      "title": "Buffer the towns",
+      "instruction": "Run **Vector \u25b8 Geoprocessing Tools \u25b8 Buffer** on the selected towns with a distance of **5000** metres.",
+      "check": {
+        "type": "buffer_layer",
+        "params": {"source": "practice_places.gpkg", "layer_name": "places", "distance": 5000, "field": "type", "value": "town"}
+      }
+    },
+    {
+      "_comment": "A step checked by comparing a field with a QGIS expression for every feature. 'saved' also asks for the edits to be saved.",
+      "id": "population_in_thousands",
+      "title": "Population in thousands",
+      "instruction": "Use the **Field Calculator** to create a decimal field called **pop_k** with the expression `\"population\" / 1000`, then save your edits.",
+      "check": {
+        "type": "field_values",
+        "params": {"source": "practice_places.gpkg", "layer_name": "places", "field": "pop_k", "expression": "\"population\" / 1000", "saved": true}
+      }
+    },
+    {
+      "_comment": "A step checked by looking at the project's print layouts and the items in them.",
+      "id": "make_layout",
+      "title": "Make a print layout",
+      "instruction": "Create a print layout called **My map** with a map, a title, a legend and a scale bar.",
+      "check": {
+        "type": "print_layout",
+        "params": {"name": "My map", "map": true, "title": true, "legend": true, "scale_bar": true}
+      }
+    },
+    {
+      "_comment": "A step checked by looking for a new file in the practice data folder or the folder QGIS last exported a layout to.",
+      "id": "export_layout",
+      "title": "Export to PDF",
+      "instruction": "In the layout window, choose **Layout \u25b8 Export as PDF\u2026** and save the file in `{working_folder}`.",
+      "check": {"type": "layout_exported", "params": {"format": "pdf"}}
+    },
+    {
+      "_comment": "Use 'manual' when the result cannot be detected reliably. The learner clicks the button.",
+      "id": "look_around",
+      "title": "Have a look around",
+      "instruction": "Open the attribute table of **Places** and look at the population of Halberwick. Click **Done** when you have finished.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    }
+  ]
+}

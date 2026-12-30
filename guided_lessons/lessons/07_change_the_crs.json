@@ -1,0 +1,92 @@
+{
+  "format_version": 1,
+  "id": "change_the_crs",
+  "title": "Change the map's coordinate reference system",
+  "summary": "Every map uses a coordinate reference system (CRS) to place things on the Earth. Find out which CRS your project uses, switch to another one, and see what changes and what does not.",
+  "objective": "find the project's coordinate reference system, change it, and understand that this changes how the map is drawn, not the data.",
+  "estimated_minutes": 7,
+  "order": 70,
+  "badge": {
+    "id": "globe_trotter",
+    "title": "Globe Trotter",
+    "description": "Finished “Change the map’s coordinate reference system”: switching between British National Grid and WGS 84."
+  },
+  "practice_data": [
+    "practice_places.gpkg"
+  ],
+  "setup": [
+    {
+      "action": "new_project"
+    },
+    {
+      "action": "copy_practice_data"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "districts",
+      "display_name": "Districts",
+      "label_field": "name"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "places",
+      "display_name": "Places",
+      "label_field": "name"
+    },
+    {
+      "action": "zoom_to_full_extent"
+    }
+  ],
+  "steps": [
+    {
+      "id": "find_the_crs",
+      "title": "Find the project's CRS",
+      "instruction": "A **coordinate reference system** (CRS) is the set of rules that turns positions on the round Earth into positions on a flat map.\n\nLook at the **bottom-right corner** of the QGIS window. The button there shows the project's CRS: **EPSG:27700**. This is the **British National Grid**, which gives positions in **metres** east and north of a point south-west of the Isles of Scilly.\n\nMove the mouse over the map and watch the **Coordinate** box in the status bar: the numbers are metres.\n\nClick **Done** to continue.",
+      "hint": "**EPSG** codes are standard numbers for coordinate reference systems. EPSG:27700 is used for most mapping of Great Britain; EPSG:4326 (WGS 84) is used by GPS and many web maps.",
+      "check": {
+        "type": "manual",
+        "params": {
+          "button_label": "Done"
+        }
+      }
+    },
+    {
+      "id": "switch_to_wgs84",
+      "title": "Switch to WGS 84",
+      "instruction": "Change the project to **WGS 84**, the CRS used by GPS:\n\n1. Click the **EPSG:27700** button in the bottom-right corner (or choose **Project ▸ Properties…** and then **CRS**).\n2. In the **Filter** box, type `4326`.\n3. In the list below, choose **WGS 84** (EPSG:4326).\n4. Click **OK**.\n\nThe map is redrawn and looks a little squashed or stretched. Move the mouse over the map again: the coordinates are now **degrees** of longitude and latitude.",
+      "hint": "If **OK** does nothing, make sure a row in the list is highlighted, not just typed in the Filter box. WGS 84 is listed under **Geographic Coordinate Systems**.",
+      "check": {
+        "type": "project_crs",
+        "params": {
+          "crs": "EPSG:4326"
+        }
+      }
+    },
+    {
+      "id": "data_has_not_changed",
+      "title": "The data has not changed",
+      "instruction": "Changing the project's CRS only changes **how the map is drawn**. QGIS converts every layer to the project's CRS as it draws it (this is called *reprojection on the fly*), but the data files are not changed.\n\nTo see this, right-click **Places** in the Layers panel, choose **Properties…** and open the **Information** tab. The layer's own CRS is still **EPSG:27700**. Close the window when you have looked.\n\nClick **Done** to continue.",
+      "hint": "Each layer has its own CRS (how its data is stored), and the project has one CRS (how the map is drawn). They do not need to be the same, but measuring distances and areas is simplest when the project uses a CRS in metres, such as the British National Grid.",
+      "check": {
+        "type": "manual",
+        "params": {
+          "button_label": "Done"
+        }
+      }
+    },
+    {
+      "id": "back_to_british_national_grid",
+      "title": "Go back to British National Grid",
+      "instruction": "For mapping in Great Britain, the British National Grid is usually the best choice. Set the project back to **EPSG:27700**:\n\n1. Click the CRS button in the bottom-right corner again.\n2. Choose **OSGB36 / British National Grid** (EPSG:27700). It is in the **Recently Used** list at the top, or type `27700` in the Filter box.\n3. Click **OK**.\n\nThe map looks as it did at the start, and the coordinates are metres again.",
+      "hint": "A quick alternative: right-click **Places** in the Layers panel and choose **Layer CRS ▸ Set Project CRS from Layer**. The project then uses the same CRS as the layer.",
+      "check": {
+        "type": "project_crs",
+        "params": {
+          "crs": "EPSG:27700"
+        }
+      }
+    }
+  ]
+}

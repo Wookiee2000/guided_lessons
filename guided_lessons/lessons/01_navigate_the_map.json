@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "id": "navigate_the_map",
+  "title": "Navigate the map",
+  "summary": "Learn to move around the map: zoom in and out, pan, and find a place by eye. You will use a small practice map of the fictional district of Brackenford.",
+  "objective": "pan and zoom the map to find a place and show it at a useful scale.",
+  "estimated_minutes": 5,
+  "order": 10,
+  "badge": {"id": "pathfinder", "title": "Pathfinder", "description": "Finished “Navigate the map”: zooming, panning and finding your way."},
+  "practice_data": ["practice_places.gpkg"],
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "districts", "display_name": "Districts", "label_field": "name"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "places", "display_name": "Places", "label_field": "name"},
+    {"action": "zoom_to_full_extent"}
+  ],
+  "steps": [
+    {
+      "id": "zoom_in",
+      "title": "Zoom in",
+      "instruction": "The map shows the whole practice area. Zoom in so that you can see more detail.\n\nThe easiest way is to roll the **mouse wheel forwards** while the pointer is over the map. Zoom in until the scale shown in the status bar at the bottom of the QGIS window is **1:50,000 or closer** (a smaller number after the colon means you are closer).",
+      "hint": "If the mouse wheel does nothing, click once on the map first. You can also use the **Zoom In** tool (a magnifying glass with a plus sign) and drag a box around the area you want to see. The scale is shown as `1:` followed by a number in the status bar.",
+      "check": {"type": "map_view", "params": {"max_scale_denominator": 50000}}
+    },
+    {
+      "id": "find_stonemere_abbey",
+      "title": "Find Stonemere Abbey",
+      "instruction": "Now find the landmark called **Stonemere Abbey**. It is to the east of the village of Fennick Cross, near the middle of the map.\n\nPan (move) the map by **holding down the mouse wheel and dragging**, or by holding the **Space bar** and moving the mouse. Get Stonemere Abbey in view at a scale between **1:1,000 and 1:25,000**.",
+      "hint": "Zoom out a little to get your bearings, then zoom in again on the abbey. The **Pan Map** tool (a hand) lets you drag the map with the left mouse button. If you get lost, use **View \u25b8 Zoom Full** to see everything again.",
+      "highlight": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Stonemere Abbey"},
+      "check": {"type": "map_view", "params": {"point": [423400, 291750], "crs": "EPSG:27700", "min_scale_denominator": 1000, "max_scale_denominator": 25000}}
+    },
+    {
+      "id": "show_everything",
+      "title": "See the whole area again",
+      "instruction": "Finally, zoom back out so that **every place** on the practice map is visible at once.\n\nYou can roll the mouse wheel backwards, or use **Zoom Full**, which zooms to show all of your layers in one go.",
+      "hint": "**Zoom Full** is on the Map Navigation toolbar (a magnifying glass with arrows pointing outwards) and in the **View** menu. Its keyboard shortcut is **Ctrl+Shift+F**.",
+      "check": {"type": "map_view", "params": {"extent": [411600, 281700, 428100, 298200], "crs": "EPSG:27700"}}
+    }
+  ]
+}

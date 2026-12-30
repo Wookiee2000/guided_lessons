@@ -1,0 +1,95 @@
+{
+  "format_version": 1,
+  "id": "the_field_calculator",
+  "title": "Calculate values with the Field Calculator",
+  "summary": "The Field Calculator fills a field with values worked out from an expression. Create a new field, update it, and save your edits to the data file.",
+  "objective": "create a new field with the Field Calculator, update an existing field with an expression, and save layer edits.",
+  "estimated_minutes": 10,
+  "order": 90,
+  "badge": {
+    "id": "number_cruncher",
+    "title": "Number Cruncher",
+    "description": "Finished “Calculate values with the Field Calculator”: new fields, expressions and saved edits."
+  },
+  "practice_data": [
+    "practice_places.gpkg"
+  ],
+  "setup": [
+    {
+      "action": "new_project"
+    },
+    {
+      "action": "copy_practice_data"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "places",
+      "display_name": "Places",
+      "label_field": "name"
+    },
+    {
+      "action": "zoom_to_full_extent"
+    }
+  ],
+  "steps": [
+    {
+      "id": "open_the_field_calculator",
+      "title": "Open the Field Calculator",
+      "instruction": "Each place has a **population** field. You will add a field that shows the population in **thousands**, which is easier to read.\n\n1. Right-click **Places** in the Layers panel and choose **Open Attribute Table**.\n2. In the attribute table's toolbar, click **Open Field Calculator** (the abacus icon), or press **Ctrl+I**.\n\nLeave the Field Calculator open and click **Done** to continue.",
+      "hint": "If you cannot see the abacus icon, make the attribute table window wider: the toolbar may be cut off on the right.",
+      "check": {
+        "type": "manual",
+        "params": {
+          "button_label": "Done"
+        }
+      }
+    },
+    {
+      "id": "create_pop_k",
+      "title": "Create a new field",
+      "instruction": "In the Field Calculator:\n\n1. Make sure **Create a new field** is ticked and **Create virtual field** is not.\n2. Set **Output field name** to `pop_k`.\n3. Set **Output field type** to **Decimal number (real)**.\n4. In the **Expression** box, type `\"population\" / 1000`\n5. Check that the **Preview** below the box shows a number, then click **OK**.\n\nA new **pop_k** column appears in the attribute table. QGIS has also turned on **editing** for the layer (the pencil button is pressed in).",
+      "hint": "Field names go in **double quotes**. If the values are rounded to whole numbers, the field was created as a whole-number field: delete it (**Delete Field** in the attribute table toolbar) and create it again as a **Decimal number (real)**.",
+      "check": {
+        "type": "field_values",
+        "params": {
+          "source": "practice_places.gpkg",
+          "layer_name": "places",
+          "field": "pop_k",
+          "expression": "\"population\" / 1000"
+        }
+      }
+    },
+    {
+      "id": "round_pop_k",
+      "title": "Update the field",
+      "instruction": "Some values have several decimal places. Round them to one:\n\n1. Open the **Field Calculator** again.\n2. Tick **Update existing field** and choose **pop_k** from the list.\n3. In the **Expression** box, type `round(\"population\" / 1000, 1)`\n4. Click **OK**.\n\nFor example, Halberwick's value changes from 11.25 to 11.3.",
+      "hint": "The middle part of the Field Calculator lists every function you can use. Open **Math** and click **round** to read what it does.",
+      "check": {
+        "type": "field_values",
+        "params": {
+          "source": "practice_places.gpkg",
+          "layer_name": "places",
+          "field": "pop_k",
+          "expression": "round(\"population\" / 1000, 1)"
+        }
+      }
+    },
+    {
+      "id": "save_the_edits",
+      "title": "Save your edits",
+      "instruction": "Your changes are not in the data file yet: QGIS keeps them until you save them.\n\n1. In the attribute table's toolbar, click **Save Edits** (the pencil with a disk), or press **Ctrl+S** while the attribute table is active.\n2. Click the pencil button (**Toggle Editing Mode**) to turn editing off.\n\nThe **pop_k** field is now stored in the practice data file.",
+      "hint": "If you turn editing off first, QGIS asks whether to save your changes: choose **Save**. Choosing **Discard** loses the new field, and you would need to create it again.",
+      "check": {
+        "type": "field_values",
+        "params": {
+          "source": "practice_places.gpkg",
+          "layer_name": "places",
+          "field": "pop_k",
+          "expression": "round(\"population\" / 1000, 1)",
+          "saved": true
+        }
+      }
+    }
+  ]
+}

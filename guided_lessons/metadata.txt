@@ -1,0 +1,24 @@
+[general]
+name=Guided Lessons
+qgisMinimumVersion=3.44
+qgisMaximumVersion=3.99
+description=Interactive, step-by-step lessons that teach basic QGIS features using bundled practice data.
+about=Guided Lessons adds a panel with short, hands-on tutorials for people new to QGIS. Each lesson gives clear instructions, optional hints, and checks your progress automatically by looking at the result (what is on the map, which layers are loaded, what is selected, what a new layer contains), not at which buttons you pressed. A "I've done this" button means you can never get stuck. To keep things motivating, you earn experience points (XP), climb levels and collect badges as you go. Lessons use a small, fictional practice dataset that is copied to a disposable folder, so your own data is never touched. This version includes ten lessons: navigating the map, adding a vector layer, selecting features, styling a layer, the attribute table, saving a project, changing the CRS, creating buffers, the Field Calculator and making a print layout. Lessons are plain JSON files, so new ones can be written without any programming.
+version=0.4.0
+author=T Alwyn-Clark
+email=G7JRD@hotmail.com
+tracker=https://github.com/Wookiee2000/guided_lessons/issues
+repository=https://github.com/Wookiee2000/guided_lessons
+homepage=https://github.com/Wookiee2000/guided_lessons
+changelog=0.4.0 - Four new lessons (Change the CRS, Create buffers, The Field Calculator, Make a print layout); new check types project_crs, buffer_layer, field_values, print_layout and layout_exported.
+    0.3.0 - Game elements: XP, levels and badges; hints halve a step's XP; hints can flash the target on the map; reset all progress.
+    0.2.1 - Continue now sets a lesson up again if its practice layers are no longer in the project.
+    0.2.0 - Three new lessons (Style a layer, The attribute table, Save a project); new check types layer_style and project_saved; feature_selected can require every matching feature to be selected.
+    0.1.0 - First experimental release: lesson panel, lesson engine, three lessons (Navigate the map, Add a vector layer, Select features), bundled fictional practice data.
+tags=education,training,tutorial,beginner,lessons,learning
+category=Vector
+icon=icon.png
+experimental=True
+deprecated=False
+hasProcessingProvider=no
+server=False

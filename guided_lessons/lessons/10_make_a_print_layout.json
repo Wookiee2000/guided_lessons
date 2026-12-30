@@ -1,0 +1,111 @@
+{
+  "format_version": 1,
+  "id": "make_a_print_layout",
+  "title": "Make a map to print or share",
+  "summary": "A print layout turns your map into a finished page with a title, a legend and a scale bar. Make one, then export it as a PDF to print or share.",
+  "objective": "create a print layout, add a map, a title, a legend and a scale bar, and export the layout as a PDF.",
+  "estimated_minutes": 12,
+  "order": 100,
+  "badge": {
+    "id": "map_maker",
+    "title": "Map Maker",
+    "description": "Finished “Make a map to print or share”: a print layout exported as a PDF."
+  },
+  "practice_data": [
+    "practice_places.gpkg"
+  ],
+  "setup": [
+    {
+      "action": "new_project"
+    },
+    {
+      "action": "copy_practice_data"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "districts",
+      "display_name": "Districts",
+      "label_field": "name"
+    },
+    {
+      "action": "load_layer",
+      "source": "practice_places.gpkg",
+      "layer_name": "places",
+      "display_name": "Places",
+      "label_field": "name"
+    },
+    {
+      "action": "zoom_to_full_extent"
+    }
+  ],
+  "steps": [
+    {
+      "id": "new_layout",
+      "title": "Create a print layout",
+      "instruction": "1. Choose **Project ▸ New Print Layout…**.\n2. Type the name `My first map` and click **OK**.\n\nA new window opens: the **layout designer**, with a blank page. Keep it open for the next steps; you can switch between it and the main QGIS window.",
+      "hint": "If you have already created a layout with a different name, open **Project ▸ Layout Manager…**, choose the layout and click **Rename…**.",
+      "check": {
+        "type": "print_layout",
+        "params": {
+          "name": "My first map"
+        }
+      }
+    },
+    {
+      "id": "add_map",
+      "title": "Add the map",
+      "instruction": "In the layout designer:\n\n1. Choose **Add Item ▸ Add Map**.\n2. Click and drag on the page to draw a large rectangle, leaving some space at the top and side.\n\nThe map from the main window appears in the rectangle.",
+      "hint": "You can move or resize the map later with the **Select/Move Item** tool (the arrow). To move the view *inside* the map frame, use **Move Item Content**.",
+      "check": {
+        "type": "print_layout",
+        "params": {
+          "name": "My first map",
+          "map": true
+        }
+      }
+    },
+    {
+      "id": "add_title",
+      "title": "Add a title",
+      "instruction": "1. Choose **Add Item ▸ Add Label**.\n2. Drag a box across the top of the page.\n3. In the **Item Properties** panel, replace the words *Lorem ipsum* with a title, such as `Places of the Stonemere area`.\n4. Click **Font** to make the text bigger.",
+      "hint": "If you cannot see the **Item Properties** panel, choose **View ▸ Panels ▸ Item Properties**. Click the label on the page first so that its properties are shown.",
+      "check": {
+        "type": "print_layout",
+        "params": {
+          "name": "My first map",
+          "map": true,
+          "title": true
+        }
+      }
+    },
+    {
+      "id": "add_legend_and_scale_bar",
+      "title": "Add a legend and a scale bar",
+      "instruction": "A legend explains the symbols, and a scale bar shows distances.\n\n1. Choose **Add Item ▸ Add Legend** and drag a box beside or over a corner of the map.\n2. Choose **Add Item ▸ Add Scale Bar** and drag a box below the map.\n\nMove the items until the page looks tidy.",
+      "hint": "If the legend is too big, select it and, in **Item Properties**, untick **Auto update** and remove the items you do not need. If the scale bar shows odd numbers, try changing its **Fixed width** under **Segments**.",
+      "check": {
+        "type": "print_layout",
+        "params": {
+          "name": "My first map",
+          "map": true,
+          "title": true,
+          "legend": true,
+          "scale_bar": true
+        }
+      }
+    },
+    {
+      "id": "export_pdf",
+      "title": "Export as PDF",
+      "instruction": "1. In the layout designer, choose **Layout ▸ Export as PDF…**.\n2. Save the file in the lesson's practice data folder, with the name `my_first_map.pdf`. The folder is:\n\n`{working_folder}`\n\n3. Click **Save**, then **Save** again in the **PDF Export Options** window.\n\nOpen the PDF to see your finished map.",
+      "hint": "To get to the folder quickly, copy its location from above and paste it into the file name box, followed by `/my_first_map.pdf`. If you saved the PDF somewhere else, that is fine too: the plugin also looks in the folder you last exported a layout to.",
+      "check": {
+        "type": "layout_exported",
+        "params": {
+          "format": "pdf"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.zip
+!guided_lessons-0.3.0.zip
