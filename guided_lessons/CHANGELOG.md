@@ -3,6 +3,20 @@
 All notable changes to Guided Lessons are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## 0.4.1 – 2026-12-30
+
+### Fixed
+
+- The panel no longer stays on the "Lesson complete" page if setting up the next lesson
+  fails; it returns to the lesson list.
+- Lesson and step titles are shown as plain text.
+- If the QGIS message bar cannot show a level-up or badge notice, the reason is now
+  logged as a warning instead of being silently ignored (Bandit B110).
+
+### Changed
+
+- `metadata.txt`: author details filled in and category set to *Vector*.
+
 ## 0.4.0 – 2026-12-17
 
 ### Added

@@ -3,6 +3,7 @@
 
 import html
 
+from qgis.core import Qgis
 from qgis.PyQt.QtCore import Qt, QUrl
 from qgis.PyQt.QtGui import QDesktopServices
 from qgis.PyQt.QtWidgets import (
@@ -146,8 +147,10 @@ class GuidedLessonsDock(QDockWidget):
             if bar is not None:
                 try:
                     bar().pushSuccess("Guided Lessons", message)
-                except Exception:  # pragma: no cover - message bar is a nicety
-                    pass
+                except Exception as exc:  # pragma: no cover - message bar is a nicety
+                    # The message is already in the log; record why the bar failed.
+                    log("Could not show message bar notice: %s" % exc,
+                        Qgis.MessageLevel.Warning)
         self.refresh_game_header()
 
     # ------------------------------------------------------------------ pages
