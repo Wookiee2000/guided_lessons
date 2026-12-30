@@ -7,7 +7,7 @@ instructions, optional hints, and checks your progress automatically by looking 
 layer contains, and which files you have made. It does not
 care which buttons you pressed, so any correct method counts.
 
-- **Version:** 0.4.0 (experimental)
+- **Version:** 0.4.1 (experimental)
 - **Requires:** QGIS 3.44 or later (tested target: QGIS 3.44.7 LTR on Windows and Linux)
 - **Licence:** GNU General Public License, version 2 or (at your option) any later version
 
@@ -35,7 +35,7 @@ files are never changed.
 
 The same steps work on Windows and Linux (including Linux Mint).
 
-1. Download `guided_lessons-0.4.0.zip`. **Do not unzip it.**
+1. Download `guided_lessons-0.4.1.zip`. **Do not unzip it.**
 2. In QGIS, open **Plugins ▸ Manage and Install Plugins…**.
 3. Choose **Install from ZIP** on the left.
 4. Click **…**, select the ZIP file, then click **Install Plugin**.
@@ -44,7 +44,7 @@ The same steps work on Windows and Linux (including Linux Mint).
    time; afterwards, use the toolbar button (a white map pin on green) or
    **Plugins ▸ Guided Lessons ▸ Guided Lessons** to show or hide it.
 
-Because version 0.4.0 is marked *experimental*, it only appears in the Plugin Manager
+Because version 0.4.1 is marked *experimental*, it only appears in the Plugin Manager
 lists if **Show also experimental plugins** is ticked under **Settings**. Installing from
 a ZIP works either way.
 
@@ -118,7 +118,7 @@ Learning QGIS is more fun with a little game on top, so the panel keeps score:
 The source repository also contains automated tests, the practice-data generator and
 the ZIP build script.
 
-## Known limitations (0.4.0)
+## Known limitations (0.4.1)
 
 - English (UK) only.
 - Opening the Layer Styling panel or the attribute table, sorting the table and
