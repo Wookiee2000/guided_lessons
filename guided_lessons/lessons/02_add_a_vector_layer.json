@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "id": "add_a_vector_layer",
+  "title": "Add a vector layer",
+  "summary": "Learn to add your own data to a map. You will add two layers from a GeoPackage file, a common format for storing map data, using the tools built into QGIS.",
+  "objective": "add vector layers to a project from a file, using the Data Source Manager or the Browser panel.",
+  "estimated_minutes": 8,
+  "order": 20,
+  "badge": {"id": "data_loader", "title": "Data Loader", "description": "Finished “Add a vector layer”: loading data from a GeoPackage."},
+  "practice_data": ["practice_places.gpkg"],
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"}
+  ],
+  "steps": [
+    {
+      "id": "find_practice_data",
+      "title": "Find the practice data",
+      "instruction": "A copy of the practice data has been put in this folder for you:\n\n`{working_folder}`\n\nIt contains one file, **practice_places.gpkg**. A GeoPackage (`.gpkg`) file can hold several layers. This one holds a **places** layer (points) and a **districts** layer (areas).\n\nClick **Open practice data folder** below if you would like to see it in your file manager, then click **Done**.",
+      "hint": "You do not need to change anything in the folder. It is a disposable copy: restarting the lesson replaces it with a fresh one.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    },
+    {
+      "id": "add_places",
+      "title": "Add the Places layer",
+      "instruction": "Add the **places** layer from the practice file using the **Data Source Manager**:\n\n1. Open the Data Source Manager from the **Layer** menu (**Add Layer \u25b8 Add Vector Layer\u2026**), or press **Ctrl+Shift+V**.\n2. Under *Source*, click the **\u2026** button and choose **practice_places.gpkg** in the practice data folder.\n3. Click **Add**. When QGIS asks which layers to add, choose **places** only and click **Add Layers**.\n4. Close the Data Source Manager.",
+      "hint": "The practice data folder is:\n\n`{working_folder}`\n\nYou can copy this path and paste it into the file dialogue. Make sure you pick the file in that folder, not a copy somewhere else.",
+      "check": {"type": "layer_present", "params": {"source": "practice_places.gpkg", "layer_name": "places", "geometry_type": "point"}}
+    },
+    {
+      "id": "add_districts",
+      "title": "Add the Districts layer another way",
+      "instruction": "There is often more than one way to do something in QGIS. Add the **districts** layer using the **Browser** panel instead:\n\n- In the Browser panel, find the practice data folder and expand **practice_places.gpkg**.\n- **Double-click** the **districts** layer, or **drag** it on to the map.\n\nYou can also drag the `.gpkg` file from your file manager and drop it on to the map, then choose **districts**.",
+      "hint": "If you cannot see the Browser panel, open it with **View \u25b8 Panels \u25b8 Browser**. To reach the practice folder quickly, right-click **Favourites** in the Browser and choose **Add a Directory\u2026**, then pick:\n\n`{working_folder}`",
+      "check": {"type": "layer_present", "params": {"source": "practice_places.gpkg", "layer_name": "districts", "geometry_type": "polygon"}}
+    }
+  ]
+}

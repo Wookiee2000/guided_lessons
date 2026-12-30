@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "id": "the_attribute_table",
+  "title": "The attribute table",
+  "summary": "Learn to work with the information behind the map. You will open the attribute table, sort it, select rows, and see how a selection in the table matches the selection on the map.",
+  "objective": "open and sort an attribute table, select rows by clicking and by expression, and filter the table to show the selection.",
+  "estimated_minutes": 10,
+  "order": 50,
+  "badge": {"id": "table_master", "title": "Table Master", "description": "Finished “The attribute table”: sorting, selecting and filtering rows."},
+  "practice_data": ["practice_places.gpkg"],
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "places", "display_name": "Places", "label_field": "name"},
+    {"action": "zoom_to_full_extent"}
+  ],
+  "steps": [
+    {
+      "id": "open_table",
+      "title": "Open the attribute table",
+      "instruction": "Every feature on the map has a row of information in the layer's **attribute table**. Each column is a **field**, such as the name or population.\n\nOpen the attribute table for **Places**:\n\n- Right-click **Places** in the Layers panel and choose **Open Attribute Table**, or\n- select **Places** and press **F6**.\n\nIt may help to move the table window so that you can see the map as well. Click **Done** when the table is open.",
+      "hint": "If nothing happens, check that **Places** is highlighted in the Layers panel. The table opens in its own window; it may appear behind the main QGIS window.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    },
+    {
+      "id": "sort_by_population",
+      "title": "Sort by population",
+      "instruction": "Click the **population** column heading to sort the rows by population. Click it again to reverse the order, so that the largest number is at the top.\n\nWhich place has the most people? Click **Done** when you have found it.",
+      "hint": "A small arrow appears in the column heading to show the sort order. Sorting only changes how the table is shown; it does not change the data. The answer is the town of **Brackenford**.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    },
+    {
+      "id": "select_row",
+      "title": "Select a row in the table",
+      "instruction": "Select **Brackenford** in the table by clicking the **row number** at the far left of its row.\n\nNow look at the map: the Brackenford point has turned yellow. The table and the map share the **same selection**, so selecting in one also selects in the other.",
+      "hint": "Click the grey number at the start of the row, not a cell in the middle of the row (clicking a cell only puts the cursor there). Only Brackenford should be selected; click its row number once more on its own if others are selected too.",
+      "highlight": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Brackenford"},
+      "check": {"type": "feature_selected", "params": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Brackenford", "exactly_one": true}}
+    },
+    {
+      "id": "select_hamlets",
+      "title": "Select every hamlet",
+      "instruction": "Now select all the **hamlets** at once, using an expression from the table's toolbar:\n\n1. Click **Select features using an expression** (a yellow square with a small \u03b5 symbol) on the attribute table's toolbar, or press **Ctrl+F3**.\n2. Type: `\"type\" = 'hamlet'`\n3. Click **Select Features**, then **Close**.\n\nThree rows are selected, and three points are yellow on the map.",
+      "hint": "Field names go in double quotes and text values in single quotes. Use a lower-case **hamlet**, exactly as it appears in the table. The new selection replaces the old one, so Brackenford is no longer selected.",
+      "highlight": {"source": "practice_places.gpkg", "layer_name": "places", "field": "type", "value": "hamlet"},
+      "check": {"type": "feature_selected", "params": {"source": "practice_places.gpkg", "layer_name": "places", "field": "type", "value": "hamlet", "select_all_matching": true}}
+    },
+    {
+      "id": "show_selected",
+      "title": "Show only the selected rows",
+      "instruction": "With a long table it helps to show only the rows you are interested in. At the bottom left of the attribute table, click **Show All Features** and choose **Show Selected Features**.\n\nThe table now lists only the three hamlets. Choose **Show All Features** again to bring back every row, then click **Done**. You can close the attribute table when you have finished.",
+      "hint": "The filter only changes which rows are shown; the data and the selection stay the same. **Zoom map to the selected rows** on the table's toolbar (or **Ctrl+J**) is another handy way to find selected features on the map.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    }
+  ]
+}

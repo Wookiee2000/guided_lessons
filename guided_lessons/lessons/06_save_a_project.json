@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "id": "save_a_project",
+  "title": "Save a project",
+  "summary": "Learn to save your work as a QGIS project file, so you can open it again later, and find out how a project remembers where its data is kept.",
+  "objective": "save a project as a .qgz file, check that it uses relative paths, and save changes as you work.",
+  "estimated_minutes": 8,
+  "order": 60,
+  "badge": {"id": "safe_keeper", "title": "Safe Keeper", "description": "Finished “Save a project”: .qgz files and relative paths."},
+  "practice_data": ["practice_places.gpkg"],
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "districts", "display_name": "Districts", "label_field": "name"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "places", "display_name": "Places", "label_field": "name"},
+    {"action": "zoom_to_full_extent"}
+  ],
+  "steps": [
+    {
+      "id": "what_is_a_project",
+      "title": "What is a project?",
+      "instruction": "A QGIS **project** remembers your layers, their order and styles, the map view and other settings. It does **not** contain the data itself: it stores the location of each data file, such as this lesson's practice file:\n\n`{working_folder}`\n\nQGIS normally saves projects as **.qgz** files. A .qgz file is a compressed version of the older **.qgs** format and takes up less space.\n\nClick **Done** to continue.",
+      "hint": "Because a project only points to its data, you need to keep the data files as well as the project file. If a data file is moved or deleted, QGIS will ask you to find it when you open the project.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    },
+    {
+      "id": "save_as_qgz",
+      "title": "Save the project",
+      "instruction": "Save this project as a file:\n\n1. Choose **Project \u25b8 Save As\u2026** (or press **Ctrl+Shift+S**).\n2. Choose a folder you will be able to find again, for example your **Documents** folder.\n3. Type a name such as `my_first_project`.\n4. Check that the file type is **QGIS files (*.qgz)**, then click **Save**.\n\nThe project's name now appears in the title bar of the QGIS window.",
+      "hint": "If the file type list shows **.qgs**, choose **.qgz** instead. If QGIS warns that a file with that name already exists, choose a different name or confirm that you want to replace it.",
+      "check": {"type": "project_saved", "params": {"format": "qgz", "saved_during_step": true}}
+    },
+    {
+      "id": "relative_paths",
+      "title": "Check the save paths setting",
+      "instruction": "A project can store the location of its data in two ways:\n\n- **Absolute** paths give the full location, starting from the drive or the top folder.\n- **Relative** paths give the location starting from the folder where the project file is saved.\n\nRelative paths are usually best: if you keep your data in a folder next to the project file, you can move or share the whole folder and the project still finds its data.\n\nOpen **Project \u25b8 Properties\u2026**, choose **General**, and look at **Save paths**. Make sure it is set to **Relative**, click **OK**, then save the project again with **Ctrl+S**.",
+      "hint": "**Relative** is the QGIS default, so it is probably already set. The step passes once the setting is Relative and there are no unsaved changes. If the title bar shows an asterisk (*), there are unsaved changes: press **Ctrl+S**.",
+      "check": {"type": "project_saved", "params": {"relative_paths": true, "no_unsaved_changes": true}}
+    },
+    {
+      "id": "save_changes",
+      "title": "Make a change and save again",
+      "instruction": "Projects are not saved automatically, so it is a good habit to save often.\n\n1. Make a small change: for example, right-click **Places** in the Layers panel, choose **Rename Layer**, and call it `My places`.\n2. Notice the asterisk (*) in the title bar: it means there are unsaved changes.\n3. Save with **Project \u25b8 Save** or **Ctrl+S**. The asterisk disappears.\n\nWell done: next time, you can open the project with **Project \u25b8 Open Recent**.",
+      "hint": "**Save** (Ctrl+S) updates the file you already saved. **Save As\u2026** makes a new copy under a different name or in a different folder.",
+      "check": {"type": "project_saved", "params": {"saved_during_step": true, "no_unsaved_changes": true}}
+    }
+  ]
+}

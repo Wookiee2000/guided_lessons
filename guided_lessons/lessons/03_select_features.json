@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "id": "select_features",
+  "title": "Select features",
+  "summary": "Learn to pick out individual features on the map, find them with an expression, and look at their information in the attribute table.",
+  "objective": "select features by clicking and by expression, and view the selection in the attribute table.",
+  "estimated_minutes": 8,
+  "order": 30,
+  "badge": {"id": "sharp_selector", "title": "Sharp Selector", "description": "Finished “Select features”: selecting by clicking and by expression."},
+  "practice_data": ["practice_places.gpkg"],
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "places", "display_name": "Places", "label_field": "name"},
+    {"action": "zoom_to_full_extent"}
+  ],
+  "steps": [
+    {
+      "id": "select_by_clicking",
+      "title": "Select a place by clicking",
+      "instruction": "The **Places** layer is on the map, with each place labelled. Select the village of **Fennick Cross**:\n\n1. Make sure **Places** is highlighted in the Layers panel.\n2. Choose the **Select Features** tool on the Selection toolbar.\n3. Click on the point for **Fennick Cross**.\n\nThe selected point changes colour (yellow, by default). Only Fennick Cross should be selected.",
+      "hint": "The Select Features tool shows an arrow over a yellow square. If clicking selects nothing, zoom in a little so the point is easier to hit, and check that **Places** is the active layer. Holding **Shift** adds to a selection; a plain click replaces it.",
+      "highlight": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Fennick Cross"},
+      "check": {"type": "feature_selected", "params": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Fennick Cross", "exactly_one": true}}
+    },
+    {
+      "id": "select_by_expression",
+      "title": "Select a place with an expression",
+      "instruction": "Clicking works when you can see a feature. When you know its name, an **expression** is quicker. Select the landmark **Kestrel Tor** this way:\n\n1. Open **Select Features by Expression** (on the Selection toolbar, or press **Ctrl+F3**).\n2. Type this expression: `\"name\" = 'Kestrel Tor'`\n3. Click **Select Features**, then **Close**.\n\nThis replaces the previous selection, so only Kestrel Tor should now be selected.",
+      "hint": "Field names go in double quotes and text values in single quotes. Check the spelling and capital letters of **Kestrel Tor**. Make sure **Places** is the active layer before opening the dialogue.",
+      "highlight": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Kestrel Tor"},
+      "check": {"type": "feature_selected", "params": {"source": "practice_places.gpkg", "layer_name": "places", "field": "name", "value": "Kestrel Tor", "exactly_one": true}}
+    },
+    {
+      "id": "open_attribute_table",
+      "title": "Open the attribute table",
+      "instruction": "Every feature has information attached to it, called **attributes**. Open the attribute table to see them:\n\n- Right-click **Places** in the Layers panel and choose **Open Attribute Table**, or press **F6**.\n\nThe selected row (Kestrel Tor) is highlighted. At the bottom left, choose **Show Selected Features** to list only the selection. Look at its **type** and **population**, then click **Done**.",
+      "hint": "Landmarks have a population of 0. You can close the attribute table when you have finished.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    }
+  ]
+}

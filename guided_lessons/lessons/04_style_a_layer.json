@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "id": "style_a_layer",
+  "title": "Style a layer",
+  "summary": "Learn to change how a layer looks on the map. You will change the colour of the districts and then colour each place by its type, using the Layer Styling panel.",
+  "objective": "change a layer's colour and symbol, and colour features by category using a field in the data.",
+  "estimated_minutes": 10,
+  "order": 40,
+  "badge": {"id": "stylist", "title": "Stylist", "description": "Finished “Style a layer”: colours and categorised symbols."},
+  "practice_data": ["practice_places.gpkg"],
+  "setup": [
+    {"action": "new_project"},
+    {"action": "copy_practice_data"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "districts", "display_name": "Districts", "label_field": "name"},
+    {"action": "load_layer", "source": "practice_places.gpkg", "layer_name": "places", "display_name": "Places", "label_field": "name"},
+    {"action": "zoom_to_full_extent"}
+  ],
+  "steps": [
+    {
+      "id": "open_layer_styling",
+      "title": "Open the Layer Styling panel",
+      "instruction": "The way a layer is drawn is called its **symbology**. QGIS chose a random colour for each layer when it was added; now you will choose your own.\n\nOpen the **Layer Styling** panel:\n\n- Select **Districts** in the Layers panel, then press **F7**, or\n- use **View \u25b8 Panels \u25b8 Layer Styling Panel**.\n\nThe panel usually opens on the right. Click **Done** when you can see it.",
+      "hint": "The Layer Styling panel may open as a tab next to this one. If so, you can drag its tab to a different place, or switch between the two tabs. You can also change symbology in **Layer Properties** (double-click the layer, then choose **Symbology**); it has the same options.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    },
+    {
+      "id": "change_district_colour",
+      "title": "Change the colour of the districts",
+      "instruction": "Give the **Districts** layer a new look:\n\n1. Make sure **Districts** is chosen at the top of the Layer Styling panel.\n2. Click the long coloured bar under the symbol preview and pick a new colour, or click one of the ready-made symbols in the list below it.\n3. If the map does not change straight away, click **Apply** at the bottom of the panel.\n\nAny change to the symbol counts, for example the colour, the outline or the opacity.",
+      "hint": "A quick alternative: right-click **Districts** in the Layers panel and pick a colour from the colour wheel near the bottom of the menu. Light colours work well for areas, because the places on top stay easy to see.",
+      "check": {"type": "layer_style", "params": {"source": "practice_places.gpkg", "layer_name": "districts", "style_changed": true}}
+    },
+    {
+      "id": "categorise_places",
+      "title": "Colour the places by type",
+      "instruction": "Each place has a **type**: town, village, hamlet or landmark. You can give every type its own colour:\n\n1. Choose **Places** at the top of the Layer Styling panel.\n2. In the drop-down list at the top (it says **Single Symbol**), choose **Categorized**.\n3. Set **Value** to the field **type**.\n4. Click **Classify**. QGIS creates one colour for each type.\n5. Click **Apply** if the map does not update.\n\nThe Layers panel now shows a small legend under **Places**.",
+      "hint": "If the list of categories stays empty, check that **Value** is set to **type** and then click **Classify** again. You can double-click a category's symbol to change its colour.",
+      "check": {"type": "layer_style", "params": {"source": "practice_places.gpkg", "layer_name": "places", "renderer": "categorized", "field": "type", "min_classes": 2}}
+    },
+    {
+      "id": "explore_styles",
+      "title": "Explore and tidy up",
+      "instruction": "Have a look at what else you can change. For example:\n\n- In the list of categories, untick **landmark** to hide the landmarks, then tick it again.\n- Make the town symbols bigger by double-clicking the **town** symbol and changing its **Size**.\n- Try the **Graduated** type with the **population** field to see places sized or coloured by number of people.\n\nThere are no wrong answers here. Click **Done** when you have finished exploring.",
+      "hint": "Made a mess? Use the undo arrow at the top of the Layer Styling panel, or simply restart the lesson for a fresh start.",
+      "check": {"type": "manual", "params": {"button_label": "Done"}}
+    }
+  ]
+}
